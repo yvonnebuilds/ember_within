@@ -535,7 +535,10 @@ function loadEntryForEdit(ds) {
   var log=logs[ds];if(!log)return;
   closeDetail();
   showTab('log');
-  // Date
+  fillLogForm(ds);
+}
+function fillLogForm(ds){
+  var log=logs[ds];if(!log)return;
   document.getElementById('log-date').value=ds;
   // Flow — selectFlow uses 'selected-{flow}' classes
   selFlow=log.flow||null;
@@ -1402,6 +1405,9 @@ function openLogOverlay(section) {
   renderLogMeds();
   renderCustomTagGrid();
   applySleepMode(getSleepMode());
+  // Start from today's saved entry, so saving doesn't wipe quick taps
+  resetLogForm();
+  fillLogForm(tod());
   // Scroll to section if specified
   if(section) {
     setTimeout(function() {
@@ -1477,7 +1483,7 @@ function updateTodayTab() {
   var fEl = document.getElementById('focus-text');
   if(fEl) fEl.textContent = FOCUS_MESSAGES[doy % FOCUS_MESSAGES.length];
 
-  // Quick log status chips
+  renderQuick(log);
   updateQuickLogStatus(today, log);
 
   // Cycle ring
@@ -1537,6 +1543,7 @@ function updateCycleRing() {
   var nextEl = document.getElementById('cycle-next');
 
   if(!cycleStarts.length) {
+    renderTimeline(0,cycleLen);
     if(ringDay) ringDay.textContent = '—';
     if(phaseEl) phaseEl.textContent = 'No period logged yet';
     if(nextEl)  nextEl.textContent  = 'Log your first period on the Cycle tab';
@@ -1547,6 +1554,7 @@ function updateCycleRing() {
   var today = tod();
   var cycleDay = Math.round((new Date(today+'T12:00:00') - new Date(lastStart+'T12:00:00'))/86400000) + 1;
   if(cycleDay < 1) cycleDay = 1;
+  renderTimeline(cycleDay,cycleLen);
 
   if(ringDay)   ringDay.textContent   = cycleDay;
   if(ringTotal) ringTotal.textContent = cycleLen;
@@ -1582,6 +1590,27 @@ function updateCycleRing() {
   } catch(e) {}
 }
 
+function renderQuick(log) {
+  document.querySelectorAll('[data-sx]').forEach(function(b){b.classList.toggle('active',(log.symptoms||[]).indexOf(b.dataset.sx)>-1);});
+  document.querySelectorAll('[data-flow].q-btn').forEach(function(b){b.classList.toggle('active',log.flow===b.dataset.flow);});
+}
+function quickSet(kind,value) {
+  var d=tod(), e=logs[d]||(logs[d]={date:d,symptoms:[],triggers:[],moods:[],customTags:[]});
+  if(kind==='flow') e.flow = e.flow===value ? null : value;
+  else {
+    var list=e.symptoms||(e.symptoms=[]), i=list.indexOf(value);
+    if(i>-1) list.splice(i,1); else list.push(value);
+  }
+  lsSet('ember-logs',logs);
+  updateTodayTab(); updateGreetingStats(); renderHistory();
+  toast('Saved');
+}
+function renderTimeline(day,len) {
+  var half=Math.floor(len/2), bar=document.getElementById('tl-bar'), lab=document.getElementById('tl-day');
+  bar.innerHTML=[['Period',5,'#C86644'],['Follicular',half-5,'#7A9E82'],['Ovulation',3,'#C8A46A'],['Luteal',len-half-3,'#D3A195']]
+    .map(function(p){return '<div style="flex:'+p[1]+'"><i style="background:'+p[2]+'"></i>'+(p[0]==='Ovulation'?'Ovul.':p[0])+'</div>';}).join('');
+  lab.innerHTML=day?'<span style="left:'+Math.min(92,Math.max(8,(day-0.5)/len*100))+'%">Day '+day+' &#9660;</span>':'';
+}
 function quickMood(btn) {
   var mood = btn.dataset.mood;
   // Toggle selection
@@ -1986,7 +2015,7 @@ window.onload=function(){
   var MOODS=['😊 Happy','😌 Content','😐 Neutral','😔 Low','😢 Tearful','😤 Irritable','😰 Anxious','😴 Exhausted','⭐ Empowered','🧠 Brain fog'];
   MOODS.forEach(function(m){
     var parts=m.split(' ');var emoji=parts[0];var label=parts.slice(1).join(' ');
-    var b=document.createElement('button');b.className='mood-btn';
+    var b=document.createElement('button');b.className='mood-btn';b.dataset.mood=label;
     b.innerHTML=emoji+' <span style="font-size:0.62rem;">'+label+'</span>';
     b.onclick=function(){
       if(selMoods[label]){delete selMoods[label];b.classList.remove('active');}

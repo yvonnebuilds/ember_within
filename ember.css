@@ -909,3 +909,13 @@ select option { background: var(--s1); }
   #panel-insights { display: block !important; }
   .report-preview { padding: 0; }
 }
+/* Today screen */
+.tl{display:flex;gap:3px;font-size:.66rem}
+.tl i{display:block;height:20px;border-radius:6px;margin-bottom:5px}
+.tl-day{position:relative;height:18px;font-size:.72rem}
+.tl-day span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.q-row{display:flex;gap:6px}
+.q-wrap{flex-wrap:wrap}
+.q-btn{flex:1;min-height:44px;padding:0 6px;border:0;border-radius:12px;background:var(--s3);color:var(--text);font:inherit;font-size:.74rem;cursor:pointer}
+.q-wrap .q-btn{flex:1 0 30%}
+.q-btn.active{background:var(--ember);color:#1C1B20}

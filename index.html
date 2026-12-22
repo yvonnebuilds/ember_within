@@ -49,81 +49,28 @@
     <div class="greeting-date" id="greeting-date"></div>
   </div>
 
-  <!-- Cycle day ring -->
-  <div class="cycle-ring-card" id="cycle-ring-card">
-    <div class="cycle-ring-wrap">
-      <svg viewBox="0 0 90 90" xmlns="http://www.w3.org/2000/svg">
-        <!-- Track -->
-        <circle cx="45" cy="45" r="38" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="6" stroke-dasharray="3 4" stroke-linecap="round"/>
-        <!-- Progress arc -->
-        <circle id="ring-progress" cx="45" cy="45" r="38" fill="none"
-                stroke="#D97757" stroke-width="6" stroke-linecap="round"
-                stroke-dasharray="0 239" stroke-dashoffset="60"
-                style="transition:stroke-dasharray 0.6s ease;"/>
-      </svg>
-      <div class="cycle-ring-center">
-        <div class="cycle-ring-day" id="ring-day">—</div>
-        <div class="cycle-ring-label">of <span id="ring-total">28</span></div>
-      </div>
-    </div>
-    <div class="cycle-ring-info">
-      <div class="cycle-phase" id="cycle-phase">Cycle phase</div>
-      <div class="cycle-next" id="cycle-next">Log your first period to see predictions</div>
-    </div>
-  </div>
-
-  <!-- Today's focus -->
-  <div class="focus-card">
-    <div class="focus-label">Today's focus</div>
-    <div class="focus-text" id="focus-text">Nourish your body. Move gently, rest deeply, be kind to yourself.</div>
+  <div class="card">
+    <div class="card-title" id="cycle-phase">Cycle phase</div>
+    <div class="tl-day" id="tl-day"></div>
+    <div class="tl" id="tl-bar"></div>
+    <div class="cycle-next" id="cycle-next">Log your first period to see predictions</div>
   </div>
 
   <!-- Quick mood check-in -->
   <div class="card">
     <div class="card-title">How are you feeling?</div>
     <div class="mood-quick-row" id="mood-quick-row">
-      <button class="mood-quick-btn" data-mood="Happy" onclick="quickMood(this)">😊<span>Great</span></button>
-      <button class="mood-quick-btn" data-mood="Content" onclick="quickMood(this)">🙂<span>Good</span></button>
-      <button class="mood-quick-btn" data-mood="Neutral" onclick="quickMood(this)">😐<span>Okay</span></button>
-      <button class="mood-quick-btn" data-mood="Low" onclick="quickMood(this)">😔<span>Low</span></button>
-      <button class="mood-quick-btn" data-mood="Anxious" onclick="quickMood(this)">😟<span>Awful</span></button>
+      <button class="mood-quick-btn" data-mood="Happy" onclick="quickMood(this)"><span>Great</span></button>
+      <button class="mood-quick-btn" data-mood="Content" onclick="quickMood(this)"><span>Good</span></button>
+      <button class="mood-quick-btn" data-mood="Neutral" onclick="quickMood(this)"><span>Okay</span></button>
+      <button class="mood-quick-btn" data-mood="Low" onclick="quickMood(this)"><span>Low</span></button>
+      <button class="mood-quick-btn" data-mood="Anxious" onclick="quickMood(this)"><span>Awful</span></button>
     </div>
   </div>
 
-  <!-- Quick log buttons -->
-  <div class="card">
-    <div class="card-title">Quick log</div>
-    <div class="quick-log-grid">
-      <button class="quick-log-btn" onclick="openLogOverlay('flow')">
-        <div class="qlb-icon">🩸</div>
-        <div class="qlb-text">
-          <span class="qlb-title">Flow</span>
-          <span class="qlb-sub" id="ql-flow-val">Not logged today</span>
-        </div>
-      </button>
-      <button class="quick-log-btn" onclick="openLogOverlay('symptoms')">
-        <div class="qlb-icon">💭</div>
-        <div class="qlb-text">
-          <span class="qlb-title">Symptoms</span>
-          <span class="qlb-sub" id="ql-sx-val">Tap to log</span>
-        </div>
-      </button>
-      <button class="quick-log-btn" onclick="openLogOverlay('energy')">
-        <div class="qlb-icon">⚡</div>
-        <div class="qlb-text">
-          <span class="qlb-title">Energy &amp; Sleep</span>
-          <span class="qlb-sub" id="ql-energy-val">Tap to log</span>
-        </div>
-      </button>
-      <button class="quick-log-btn" onclick="openLogOverlay('notes')">
-        <div class="qlb-icon">📝</div>
-        <div class="qlb-text">
-          <span class="qlb-title">Notes</span>
-          <span class="qlb-sub" id="ql-notes-val">Add a note</span>
-        </div>
-      </button>
-    </div>
-  </div>
+  <div class="card"><div class="card-title">Symptoms</div><div class="q-row q-wrap"><button class="q-btn" data-sx="Hot flashes" onclick="quickSet('sx','Hot flashes')">Hot flashes</button><button class="q-btn" data-sx="Night sweats" onclick="quickSet('sx','Night sweats')">Night sweats</button><button class="q-btn" data-sx="Brain fog" onclick="quickSet('sx','Brain fog')">Brain fog</button><button class="q-btn" data-sx="Insomnia" onclick="quickSet('sx','Insomnia')">Insomnia</button><button class="q-btn" data-sx="Joint pain" onclick="quickSet('sx','Joint pain')">Joint pain</button><button class="q-btn" onclick="openLogOverlay('symptoms')">+ More</button></div></div>
+  <div class="card"><div class="card-title">Flow</div><div class="q-row"><button class="q-btn" data-flow="none" onclick="quickSet('flow','none')">None</button><button class="q-btn" data-flow="spotting" onclick="quickSet('flow','spotting')">Spotting</button><button class="q-btn" data-flow="light" onclick="quickSet('flow','light')">Light</button><button class="q-btn" data-flow="medium" onclick="quickSet('flow','medium')">Medium</button><button class="q-btn" data-flow="heavy" onclick="quickSet('flow','heavy')">Heavy</button></div></div>
+  <button class="btn-secondary" style="width:100%;margin-bottom:12px" onclick="openLogOverlay('energy')">Add more: energy, sleep, notes</button>
 
   <!-- Today's meds -->
   <div class="card" id="today-meds-card" style="display:none">
@@ -283,7 +230,13 @@
     </div>
 
   </div><!-- /log-body -->
-</div><!-- /log-overlay -->
+<!-- Today's focus -->
+  <div class="focus-card">
+    <div class="focus-label">Today's focus</div>
+    <div class="focus-text" id="focus-text">Nourish your body. Move gently, rest deeply, be kind to yourself.</div>
+  </div>
+
+  </div><!-- /log-overlay -->
 
 <!-- ══ CYCLE ══════════════════════════════════════════════════════ -->
 <div class="panel" id="panel-cycle">
