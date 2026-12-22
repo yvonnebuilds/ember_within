@@ -1527,11 +1527,12 @@ function updateCycleRing() {
   // Find cycle starts from logged data
   var sorted = Object.keys(logs).filter(function(k){return /^\d{4}-\d{2}-\d{2}$/.test(k);}).sort();
   var cycleStarts = [];
-  var prevFlow = false;
+  var lastFlow = null;
   sorted.forEach(function(d) {
-    var isFlow = logs[d].flow && logs[d].flow !== 'none';
-    if(isFlow && !prevFlow) cycleStarts.push(d);
-    prevFlow = isFlow;
+    if(!logs[d].flow || logs[d].flow === 'none' || d > tod()) return;
+    // A gap of more than a day between bleeding dates starts a new period
+    if(!lastFlow || Math.round((new Date(d+'T12:00:00') - new Date(lastFlow+'T12:00:00'))/86400000) > 1) cycleStarts.push(d);
+    lastFlow = d;
   });
 
   var s = getSettings();
