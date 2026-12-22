@@ -1572,6 +1572,10 @@ function updateCycleRing() {
   else if(cycleDay <= half) phase = 'Follicular Phase';
   else if(cycleDay <= half+3) phase = 'Ovulation Phase';
   else                     phase = 'Luteal Phase';
+  // Past the usual length, don't guess a phase. Usual = the longer of the setting and the logged average
+  var usual = cycleLen, p = calcPredStarts();
+  if(p.length) usual = Math.max(usual, Math.round((new Date(p[1]+'T12:00:00') - new Date(p[0]+'T12:00:00'))/86400000));
+  if(cycleDay > usual) phase = (cycleDay-1)+' days since your last period';
   if(phaseEl) phaseEl.textContent = phase;
 
   // Next period
